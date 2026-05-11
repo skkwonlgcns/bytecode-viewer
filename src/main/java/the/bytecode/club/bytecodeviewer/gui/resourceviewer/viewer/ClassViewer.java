@@ -199,21 +199,15 @@ public class ClassViewer extends ResourceViewer
 
     public static void selectMethod(ClassViewer classViewer, int paneId, Method method)
     {
-        RSyntaxTextArea area = null;
-        switch (paneId)
+        RSyntaxTextArea area = switch (paneId)
         {
-            case 0:
-                area = classViewer.bytecodeViewPanel1.updateThread.updateUpdaterTextArea;
-                break;
+            case 0 -> classViewer.bytecodeViewPanel1.updateThread.updateUpdaterTextArea;
 
-            case 1:
-                area = classViewer.bytecodeViewPanel2.updateThread.updateUpdaterTextArea;
-                break;
+            case 1 -> classViewer.bytecodeViewPanel2.updateThread.updateUpdaterTextArea;
 
-            case 2:
-                area = classViewer.bytecodeViewPanel3.updateThread.updateUpdaterTextArea;
-                break;
-        }
+            case 2 -> classViewer.bytecodeViewPanel3.updateThread.updateUpdaterTextArea;
+            default -> null;
+        };
 
         if (area != null)
         {
